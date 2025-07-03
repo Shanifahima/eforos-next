@@ -1,0 +1,250 @@
+/* ───────────────────────── Global styles ───────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-size: 16px;
+  font-family: 'IBM Plex Sans Hebrew', sans-serif;
+  width: 100vw;
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: url("/images/background.png") no-repeat center center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* ───────────────────────── Nav (RTL + Responsive) ───────────────────────── */
+nav {
+  direction: ltr;                                   /* לוגו משמאל – תפריט ימין  */
+  width: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 15px 50px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(10px);
+}
+
+/* לוגו */
+.eforos-logo a {
+  display: inline-block;
+  text-decoration: none;
+}
+.eforos-logo img {
+  width: 120px;
+  height: auto;
+  display: block;
+  transition: transform 0.2s ease-in-out;
+}
+.eforos-logo a:hover img { transform: scale(1.1); }
+
+/* רשימת קישורים – דסקטופ */
+nav ul.desktop {
+  direction: rtl;                                   /* טקסט RTL, ימין→שמאל    */
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 0;
+}
+nav ul.desktop li a {
+  text-decoration: none;
+  color: rgba(23, 73, 99, 0.8);
+  font-size: 18px;
+  font-weight: bold;
+  padding: 10px 18px;
+  border-radius: 3px;
+  transition: background 0.3s ease, transform 0.2s ease, color 0.3s ease;
+}
+nav ul.desktop li a:hover {
+  background: rgba(23, 73, 99, 0.1);
+  color: rgba(23, 73, 99, 1);
+  transform: scale(1.05);
+}
+
+/* ── כפתור המבורגר ── */
+.hamburger {
+  display: none;                  /* מוצג רק במובייל */
+  background: none;
+  border: 0;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  position: relative;
+}
+.hamburger span,
+.hamburger span::before,
+.hamburger span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(23, 73, 99, 0.9);
+  transition: transform 0.3s;
+}
+.hamburger span { top: 50%; transform: translateY(-50%); }
+.hamburger span::before { top: -10px; }
+.hamburger span::after  { top:  10px; }
+/* X */
+.hamburger.open span          { background: transparent; }
+.hamburger.open span::before  { transform: translateY(10px)  rotate(45deg); }
+.hamburger.open span::after   { transform: translateY(-10px) rotate(-45deg); }
+
+/* תפריט נייד (dropdown) */
+nav ul.mobile {
+  display: none;                 /* מוסתר בדסקטופ       */
+  position: absolute;
+  right: 0;
+  top: 100%;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.95);
+  gap: 0;
+  padding: 10px 20px;
+  max-height: 0;
+  overflow: hidden;
+  border-radius: 0 0 8px 8px;
+  transition: max-height 0.4s ease;
+}
+nav ul.mobile li a {
+  display: block;
+  padding: 10px 0;
+}
+nav ul.mobile.open { max-height: 300px; }
+
+/* ───────────────────────── Header offset ───────────────────────── */
+main { margin-top: 80px; padding-bottom: 200px; }
+
+/* ───────────────────────── Footer – buildings  ─────────────────── */
+.footer-buildings {
+  width: 100vw;
+  height: 180px;
+  background: url("/images/B.png") no-repeat center bottom;
+  background-size: cover;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* ─── מיקום קבוע בפינה הימנית-תחתונה ─── */
+.footer-info {
+  position: fixed;          /* יוצא מזרימת הדף ומוצמד לחלון */
+  right: 14px;              /* מרחק מהקצה הימני */
+  bottom: 28px;             /* מרחק מעל פס-הבניינים */
+  z-index: 1001;            /* בטוח מעל .footer-buildings (z-index:1) */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;    /* יישור לימין */
+  text-align: right;
+}
+
+/* במסכים קטנים – מרכזי כדי לא להסתיר תוכן */
+@media (max-width: 480px) {
+  .footer-info {
+    right: 50%;
+    transform: translateX(50%);   /* מרכוז אופקי */
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/* ─── מבנה שני-טורים + קו מפריד (RTL) ─── */
+.community-grid {
+  display: flex;
+  flex-direction: row-reverse;     /* עמודה “שימור” בצד ימין */
+  justify-content: center;
+  align-items: flex-start;
+  gap: 80px;
+  max-width: 1100px;
+  margin: 80px auto 80px;        /* רווח מהניווט + מהבניינים */
+  padding: 30px;
+  text-align: right;
+}
+
+.right-col,
+.left-col {
+  flex: 1;
+  max-width: 450px;
+}
+
+.separator {
+  width: 2px;
+  background: rgba(23, 73, 99, 0.6);
+  min-height: 250px;
+  align-self: center;
+}
+
+/* כותרות + טקסט */
+.right-col h2,
+.left-col h2 {
+  font-size: 30px;
+  color: rgba(23, 73, 99, 1);
+  margin-bottom: 10px;
+}
+
+.right-col p,
+.left-col p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(23, 73, 99, 0.9);
+  margin-bottom: 18px;
+  direction: rtl;
+}
+
+/* כותרות + טקסט */
+.right-col h3 {
+  font-size: 18px;
+  color: rgb(18, 60, 82);
+  margin-bottom: 5px;
+}
+
+/* ─── רספונסיביות ─── */
+@media (max-width: 1024px) {
+  .community-grid {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+  .separator { display: none; }
+}
+
+@media (max-width: 480px) {
+  .community-grid { padding: 20px 10px; }
+  .right-col h2,
+  .left-col h2 { font-size: 20px; }
+}
+
+
+/* ───────────────────────  Media Queries  ───────────────────────── */
+@media (max-width: 1024px) {
+  .about-services { flex-direction: column; text-align: center; }
+  .separator { display: none; }
+  nav ul.desktop { gap: 20px; }
+}
+@media (max-width: 768px) {
+  .hamburger     { display: block; }
+  nav ul.desktop { display: none; }
+  nav ul.mobile  { display: flex; }
+  .about-services { gap: 30px; }
+  main { margin-top: 120px; }
+}
+@media (max-width: 480px) {
+  .eforos-logo img { width: 90px; }
+  nav ul.mobile li a { font-size: 16px; }
+  .about-services { gap: 20px; }
+  .about h2, .services h2 { font-size: 22px; }
+  .about p, .services p { font-size: 16px; line-height: 1.4; padding: 0 10px; }
+}
+

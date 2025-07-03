@@ -1,0 +1,66 @@
+/* ─── מבנה שני-טורים + קו מפריד (RTL) ─── */
+.community-grid {
+  display: flex;
+  flex-direction: row-reverse;     /* עמודה “שימור” בצד ימין */
+  justify-content: center;
+  align-items: flex-start;
+  gap: 80px;
+  max-width: 1100px;
+  margin: 20px auto 80px;        /* רווח מהניווט + מהבניינים */
+  padding: 30px;
+  text-align: right;
+}
+
+.right-col,
+.left-col {
+  flex: 1;
+  max-width: 450px;
+}
+
+.separator {
+  width: 2px;
+  background: rgba(23, 73, 99, 0.6);
+  min-height: 250px;
+  align-self: center;
+}
+
+/* כותרות + טקסט */
+.right-col h2,
+.left-col h2 {
+  font-size: 30px;
+  color: rgba(23, 73, 99, 1);
+  margin-bottom: 10px;
+}
+
+.right-col p,
+.left-col p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(23, 73, 99, 0.9);
+  margin-bottom: 18px;
+  direction: rtl;
+}
+
+
+/* כותרות + טקסט */
+.right-col h3 {
+  font-size: 18px;
+  color: rgb(18, 60, 82);
+  margin-bottom: 5px;
+}
+
+/* ─── רספונסיביות ─── */
+@media (max-width: 1024px) {
+  .community-grid {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+  .separator { display: none; }
+}
+
+@media (max-width: 480px) {
+  .community-grid { padding: 20px 10px; }
+  .right-col h2,
+  .left-col h2 { font-size: 20px; }
+}

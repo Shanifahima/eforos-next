@@ -1,0 +1,54 @@
+/* ─── פריסת שני-טורים עם קו מפריד ───────────────────────────── */
+.ab-sigmacity {
+  display: flex;
+  flex-direction: row-reverse;        /* עמודת AB מימין */
+  justify-content: center;
+  gap: 80px;
+  max-width: 1100px;
+  margin: 100px auto 100px;
+  padding: 0 30px;
+  text-align: right;
+}
+
+.ab-block,
+.sigmacity-block {
+  flex: 1;
+  max-width: 500px;
+  text-align: center;
+}
+
+/* לוגו ותיאורים */
+.logo { display: block; margin: 0 auto 20px; }
+.adrian-logo    { max-width: 150px; }
+.sigmacity-logo { max-width: 220px; }
+
+/* קו אנכי */
+.separator {
+  width: 2px;
+  background: rgba(23, 73, 99, 0.6);
+  min-height: 250px;
+  align-self: center;
+}
+
+/* טקסט */
+.ab-block p,
+.sigmacity-block p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: rgba(23, 73, 99, 1);
+  margin-bottom: 18px;
+  direction: rtl;
+}
+
+/* ─── רספונסיביות ───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .ab-sigmacity   { flex-direction: column; text-align: center; gap: 40px; }
+  .separator      { display: none; }
+}
+
+@media (max-width: 480px) {
+  .ab-sigmacity { padding: 0 10px; }
+  .ab-block p,
+  .sigmacity-block p { font-size: 16px; }
+}
+
