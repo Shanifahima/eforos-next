@@ -6,13 +6,21 @@ import "../styles/investment.css";
 export const metadata = { title: 'Efroos – אפיקי השקעה נוספים' };
 export const revalidate = 60;   // יצירה מחדש פעם בדקה
 
+/* ─── שליפת תוכן מה-API ─────────────────────────── */
 async function getContent() {
-  const res = await fetch(`${process.env.BASE_URL}/api/investment`, {
-    // RSC → fetch במצב force-cache
-    next: { revalidate: 60 }
+  const base =
+    process.env.VERCEL_URL            // קיים ב-Vercel (Preview + Prod)
+      ? `https://${process.env.VERCEL_URL}`
+      : process.env.BASE_URL ?? 'http://localhost:3000';
+
+  const res = await fetch(`${base}/api/investment`, {
+    next: { revalidate: 60 }          // ISR – רענון כל דקה
   });
+
+  if (!res.ok) return {};             // fallback ריק אם ה-API נכשל
   return res.json();
 }
+
 
 export default async function Investment() {
   const { adrian = {}, sigmacity = {} } = await getContent();

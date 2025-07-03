@@ -1,6 +1,7 @@
+/*  src/app/admin/page.js  (Client Component)  */
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -8,14 +9,37 @@ import Footer from "../components/Footer";
 export default function AdminDashboard() {
   const [password, setPassword] = useState("");
   const [loggedIn, setLoggedIn] = useState(false);
+  const [checking, setChecking] = useState(true);   // spinner בזמן בדיקת־session
+  const [saving, setSaving]   = useState(false);    // מחסום כפול־קליק
 
-  const checkPassword = () => {
-    if (password === process.env.NEXT_PUBLIC_ADMIN_PASSWORD) {
+  /*  כשהעמוד נטען – בודקים אם כבר יש Cookie "auth"  */
+  useEffect(() => {
+    fetch("/api/auth/me").then(res => {
+      if (res.ok) setLoggedIn(true);
+      setChecking(false);
+    });
+  }, []);
+
+  /*  ניסיון התחברות  */
+  const login = async () => {
+    if (!password) return;
+    setSaving(true);
+    const res = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password })
+    });
+    setSaving(false);
+
+    if (res.ok) {
       setLoggedIn(true);
+      setPassword("");
     } else {
       alert("סיסמה שגויה");
     }
   };
+
+  if (checking) return null;    // אפשר לשים spinner
 
   return (
     <>
@@ -24,19 +48,22 @@ export default function AdminDashboard() {
       <main className="max-w-2xl mx-auto px-4 py-16 text-center">
         {!loggedIn ? (
           <>
-            <h1 className="text-2xl font-bold mb-4">🔒 התחברות כמנהל</h1>
+            <h1 className="text-2xl font-bold mb-6">🔒 התחברות כמנהל</h1>
+
             <input
               type="password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={e => setPassword(e.target.value)}
               placeholder="הכנס סיסמה"
               className="w-full border p-2 rounded mb-4"
             />
+
             <button
-              onClick={checkPassword}
-              className="bg-blue-600 text-white px-6 py-2 rounded"
+              onClick={login}
+              disabled={saving}
+              className="bg-blue-600 text-white px-6 py-2 rounded disabled:opacity-60"
             >
-              התחבר
+              {saving ? "בודק…" : "התחבר"}
             </button>
           </>
         ) : (

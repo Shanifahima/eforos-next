@@ -14,11 +14,16 @@ export const revalidate = 60;      // ISR: דקה
 
 /* ─── שליפת תוכן מה-API ─────────────────────────── */
 async function getContent() {
-  const base = process.env.BASE_URL || 'http://localhost:3000';
-  const res  = await fetch(`${base}/api/home`, { next: { revalidate: 60 } });
-  if (!res.ok) return {};          // fallback ריק אם אין מסמך
+  const base =
+    process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : process.env.BASE_URL ?? 'http://localhost:3000';
+
+  const res = await fetch(`${base}/api/home`, { next: { revalidate: 60 } });
+  if (!res.ok) return {};          // fallback ריק אם ה-API נכשל
   return res.json();
 }
+
 
 /* ─── קומפוננטת הדף ─────────────────────────────── */
 export default async function ServicesPage() {

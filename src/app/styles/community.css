@@ -6,7 +6,7 @@
   align-items: flex-start;
   gap: 80px;
   max-width: 1100px;
-  margin: 20px auto 80px;        /* רווח מהניווט + מהבניינים */
+  margin: 60px auto 80px;        /* רווח מהניווט + מהבניינים */
   padding: 30px;
   text-align: right;
 }
@@ -27,7 +27,7 @@
 /* כותרות + טקסט */
 .right-col h2,
 .left-col h2 {
-  font-size: 30px;
+  font-size: 26px;
   color: rgba(23, 73, 99, 1);
   margin-bottom: 10px;
 }
