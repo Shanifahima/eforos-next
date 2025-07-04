@@ -1,27 +1,24 @@
-// src/app/investment/page.jsx  (React Server Component)
+// דף אפיקי-השקעה
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import "../styles/investment.css";
+import '../styles/investment.css';
 
-export const metadata = { title: 'Efroos – אפיקי השקעה נוספים' };
-export const revalidate = 60;   // יצירה מחדש פעם בדקה
+export const metadata   = { title: 'Efroos – אפיקי השקעה נוספים' };
+export const revalidate = 60;   // ISR: דקה
 
-/* ─── שליפת תוכן מה-API ─────────────────────────── */
+/*── שליפת תוכן מה-API ──────────────────────────*/
 async function getContent() {
-  const base =
-    process.env.VERCEL_URL            // קיים ב-Vercel (Preview + Prod)
-      ? `https://${process.env.VERCEL_URL}`
-      : process.env.BASE_URL ?? 'http://localhost:3000';
+  const base = process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : process.env.BASE_URL ?? 'http://localhost:3000';
 
   const res = await fetch(`${base}/api/investment`, {
-    next: { revalidate: 60 }          // ISR – רענון כל דקה
+    next: { revalidate: 60 },
   });
-
-  if (!res.ok) return {};             // fallback ריק אם ה-API נכשל
-  return res.json();
+  return res.ok ? res.json() : {};
 }
 
-
+/*── קומפוננטת הדף ──────────────────────────────*/
 export default async function Investment() {
   const { adrian = {}, sigmacity = {} } = await getContent();
 
@@ -32,7 +29,11 @@ export default async function Investment() {
       <main className="ab-sigmacity">
         {/* עמודת ימין – Adrian Barska */}
         <section className="ab-block">
-          <img src="/images/AB.png" alt={adrian.title} className="logo adrian-logo" />
+          <img
+            src="/images/AB.png"
+            alt={adrian.title ?? 'Adrian Barska'}
+            className="logo adrian-logo"
+          />
           {adrian.paragraphs?.map((p, i) => <p key={i}>{p}</p>)}
         </section>
 
@@ -40,7 +41,11 @@ export default async function Investment() {
 
         {/* עמודת שמאל – Sigmacity Fund */}
         <section className="sigmacity-block">
-          <img src="/images/sigmacitylogo.png" alt={sigmacity.title} className="logo sigmacity-logo" />
+          <img
+            src="/images/sigmacitylogo.png"
+            alt={sigmacity.title ?? 'Sigmacity Fund'}
+            className="logo sigmacity-logo"
+          />
           {sigmacity.paragraphs?.map((p, i) => <p key={i}>{p}</p>)}
         </section>
       </main>

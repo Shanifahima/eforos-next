@@ -4,12 +4,14 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 export default function InvestmentAdmin() {
-  const [data, setData] = useState(null);
+  const [data,   setData]   = useState(null);
   const [saving, setSaving] = useState(false);
 
   /* שליפת התוכן הקיים */
   useEffect(() => {
-    fetch("/api/investment").then(r => r.json()).then(setData);
+    fetch("/api/investment")
+      .then(r => r.json())
+      .then(setData);
   }, []);
 
   const handleChange = (section, idx, val) => {
@@ -23,19 +25,21 @@ export default function InvestmentAdmin() {
     await fetch("/api/investment", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data)
+      body: JSON.stringify(data),
     });
     setSaving(false);
     alert("הטקסט עודכן בהצלחה");
   };
 
-  if (!data) return <p>טוען…</p>;
+  if (!data) return <p className="p-10">טוען…</p>;
 
   return (
     <>
       <header><Navbar /></header>
 
-      <main className="container mx-auto p-4 space-y-8">
+      <main className="mx-auto max-w-3xl p-6 space-y-8">
+        <h1 className="text-2xl font-bold text-center">עריכת דף השקעות</h1>
+
         {["adrian", "sigmacity"].map(section => (
           <fieldset key={section} className="space-y-4 border p-4 rounded-xl">
             <legend className="font-bold">
@@ -46,8 +50,8 @@ export default function InvestmentAdmin() {
               <textarea
                 key={idx}
                 className="w-full border p-2 rounded"
-                value={txt}
                 rows={3}
+                value={txt}
                 onChange={e => handleChange(section, idx, e.target.value)}
               />
             ))}
@@ -57,7 +61,7 @@ export default function InvestmentAdmin() {
         <button
           onClick={save}
           disabled={saving}
-          className="bg-emerald-600 text-white px-6 py-2 rounded disabled:opacity-50"
+          className="bg-emerald-600 text-white px-8 py-2 rounded disabled:opacity-50"
         >
           {saving ? "שומר…" : "שמור שינויים"}
         </button>

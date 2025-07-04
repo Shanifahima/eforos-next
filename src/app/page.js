@@ -19,7 +19,7 @@ async function getContent() {
       ? `https://${process.env.VERCEL_URL}`
       : process.env.BASE_URL ?? 'http://localhost:3000';
 
-  const res = await fetch(`${base}/api/home`, { next: { revalidate: 60 } });
+  const res = await fetch(`${base}/api/services`, { next: { revalidate: 60 } });
   if (!res.ok) return {};          // fallback ריק אם ה-API נכשל
   return res.json();
 }
