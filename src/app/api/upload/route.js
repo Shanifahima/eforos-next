@@ -1,39 +1,31 @@
-import { NextResponse } from "next/server";
-import { writeFile, mkdir } from "fs/promises";
-import path from "path";
+// src/app/api/upload/route.js
+import { getBucket } from '../../../lib/mongodb';   // או '@/lib/…' עם alias
+import { Readable } from 'stream';
+import { NextResponse } from 'next/server';
 
-/* כיבוי ֿbodyParser כבר לא נדרש ב-App Router */
+export const runtime = 'nodejs';
 
 export async function POST(req) {
-  try {
-    /* 1. קבלת ה-FormData */
-    const data = await req.formData();
-    const file = data.get("image");            // name="image" בטופס
+  const data = await req.formData();
+  const file = data.get('file');
+  if (!file) return NextResponse.json({ error: 'no file' }, { status: 400 });
 
-    if (!file || typeof file === "string") {
-      return NextResponse.json({ error: "no file" }, { status: 400 });
-    }
+  const bucket = await getBucket();
 
-    /* 2. קריאת ה-Buffer מהקובץ */
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
+  // המרה ל-Node ReadableStream
+  const nodeRead = Readable.fromWeb(file.stream());
 
-    /* 3. יצירת תיקיית uploads אם חסרה */
-    const uploadsDir = path.join(process.cwd(), "public", "uploads");
-    await mkdir(uploadsDir, { recursive: true });
+  // WritableStream של GridFS
+  const uploadStream = bucket.openUploadStream(file.name, {
+    metadata: { contentType: file.type },
+  });
 
-    /* 4. שם קובץ ייחודי */
-    const fileName = `${Date.now()}-${file.name.replace(/\s+/g, "_")}`;
-    const filePath = path.join(uploadsDir, fileName);
+  // pipe & await
+  nodeRead.pipe(uploadStream);
+  await new Promise((resolve, reject) => {
+    uploadStream.on('finish', resolve);
+    uploadStream.on('error', reject);
+  });
 
-    /* 5. כתיבה לדיסק */
-    await writeFile(filePath, buffer);
-
-    /* 6. החזרת URL יחסי */
-    const url = `/uploads/${fileName}`;
-    return NextResponse.json({ url }, { status: 201 });
-  } catch (err) {
-    console.error("upload error →", err);
-    return NextResponse.json({ error: "upload failed" }, { status: 500 });
-  }
+  return NextResponse.json({ id: uploadStream.id.toString() });
 }
