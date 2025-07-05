@@ -1,7 +1,7 @@
 // src/app/api/upload/[id]/route.js
 import { NextResponse } from 'next/server';
 import { ObjectId }     from 'mongodb';
-import { getBucket }    from '../../../lib/mongo';
+import { getBucket }    from '../../../lib/mongodb.js';
 
 export async function GET(_req, ctx) {
   const { id } = await ctx.params;        // ✅ await!
