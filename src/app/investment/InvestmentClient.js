@@ -14,8 +14,6 @@ export default function InvestmentClient() {
       try {
         const res  = await fetch('/api/investment');
         const json = await res.json();
-        console.log('🔵 DATA_FROM_API', json);
-
         setAdrian(json.adrian ?? {});
         setSigmacity(json.sigmacity ?? {});
       } catch (err) {
