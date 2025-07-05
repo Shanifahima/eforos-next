@@ -1,18 +1,15 @@
-// הורדה – app/api/upload/[id]/route.js
-import { getBucket } from '../../../../lib/mongodb';
-import { ObjectId } from 'mongodb';
+// src/app/api/upload/[id]/route.js
 import { NextResponse } from 'next/server';
+import { ObjectId }     from 'mongodb';
+import { getBucket }    from '../../../lib/mongo';
 
-export const runtime = 'nodejs';
+export async function GET(_req, ctx) {
+  const { id } = await ctx.params;        // ✅ await!
+  const bucket  = await getBucket();
+  const file    = await bucket.find({ _id: new ObjectId(id) }).next();
 
-export async function GET(_req, { params }) {
-  const bucket = await getBucket();
-  const oid = new ObjectId(params.id);
-
-  const fileInfo = await bucket.find({ _id: oid }).next();
-  if (!fileInfo) return NextResponse.json({ error: 'Not found' }, { status: 404 });
-
-  const stream = bucket.openDownloadStream(oid);
+  if (!file) return NextResponse.json({ error:'Not found' }, { status:404 });
+    const stream = bucket.openDownloadStream(oid);
   return new NextResponse(stream, {
     headers: { 'Content-Type': fileInfo.metadata?.contentType ?? 'application/octet-stream' },
   });
